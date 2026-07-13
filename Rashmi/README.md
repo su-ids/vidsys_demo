@@ -1,4 +1,4 @@
-# Rashmi — Indexing & Retrieval
+# Indexing & Retrieval
 
 Code only — no `data/`, `venv/`, `output/`, or `.env` (too large / regenerable / secret). See setup below.
 
