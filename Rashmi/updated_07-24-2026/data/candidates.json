@@ -1,0 +1,875 @@
+{
+  "narrative": "In the stillness of dusk, a great blue heron wades through the shallows of a tranquil marsh, its sharp gaze locked on the shimmering fish swimming beneath the surface. With a swift strike, it captures its meal, showcasing the elegance and precision of a master fisherman.",
+  "beats": [
+    {
+      "beat_id": 1,
+      "description": "A serene dusk setting with soft colors in the sky.",
+      "narrative_excerpt": "In the stillness of dusk,",
+      "mood": "peaceful",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "match",
+          "text": "dusk sky colors"
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "match",
+          "text": "dusk sky colors"
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "11325",
+          "source_file": "11325.mp4",
+          "start_sec": 0.0,
+          "end_sec": 11.259,
+          "duration_sec": 11.259,
+          "score": 0.2708,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "266",
+          "source_file": "266.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.68,
+          "duration_sec": 3.68,
+          "score": 0.274,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "8245",
+          "source_file": "8245.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.68,
+          "duration_sec": 4.68,
+          "score": 0.2709,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "19219",
+          "source_file": "19219.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.711,
+          "duration_sec": 3.711,
+          "score": 0.2707,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "4460",
+          "source_file": "4460.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.64,
+          "duration_sec": 4.64,
+          "score": 0.2703,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "1897",
+          "source_file": "1897.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.043,
+          "duration_sec": 1.043,
+          "score": 0.2694,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "11608",
+          "source_file": "11608.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.42,
+          "duration_sec": 4.42,
+          "score": 0.2675,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        },
+        {
+          "shot_id": "12183",
+          "source_file": "12183.mp4",
+          "start_sec": 0.0,
+          "end_sec": 6.756,
+          "duration_sec": 6.756,
+          "score": 0.2672,
+          "query_used": "dusk sky colors",
+          "constraints": [
+            "match('dusk sky colors')"
+          ],
+          "beat_id": 1
+        }
+      ]
+    },
+    {
+      "beat_id": 2,
+      "description": "A great blue heron standing in shallow water of a calm marsh.",
+      "narrative_excerpt": "a great blue heron wades through the shallows of a tranquil marsh,",
+      "mood": "calm",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "great blue heron marsh"
+          }
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "great blue heron marsh"
+          }
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "7305",
+          "source_file": "7305.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.545,
+          "duration_sec": 4.545,
+          "score": 0.2785,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "12435",
+          "source_file": "12435.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.202,
+          "duration_sec": 2.202,
+          "score": 0.2919,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "6204",
+          "source_file": "6204.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.24,
+          "duration_sec": 4.24,
+          "score": 0.2759,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "19068",
+          "source_file": "19068.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.4,
+          "duration_sec": 2.4,
+          "score": 0.2753,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "2437",
+          "source_file": "2437.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.12,
+          "duration_sec": 3.12,
+          "score": 0.2751,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "9592",
+          "source_file": "9592.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.969,
+          "duration_sec": 1.969,
+          "score": 0.2748,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "6575",
+          "source_file": "6575.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.68,
+          "duration_sec": 1.68,
+          "score": 0.2748,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        },
+        {
+          "shot_id": "18367",
+          "source_file": "18367.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.64,
+          "duration_sec": 3.64,
+          "score": 0.2725,
+          "query_used": "great blue heron marsh",
+          "constraints": [
+            "match('great blue heron marsh')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 2
+        }
+      ]
+    },
+    {
+      "beat_id": 3,
+      "description": "A close-up of the heron's focused gaze on fish below the water.",
+      "narrative_excerpt": "its sharp gaze locked on the shimmering fish swimming beneath the surface.",
+      "mood": "focused",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron looking at fish underwater"
+          }
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron looking at fish underwater"
+          }
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "614",
+          "source_file": "614.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.001,
+          "duration_sec": 1.001,
+          "score": 0.2915,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "17738",
+          "source_file": "17738.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.209,
+          "duration_sec": 1.209,
+          "score": 0.3014,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "19068",
+          "source_file": "19068.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.4,
+          "duration_sec": 2.4,
+          "score": 0.2992,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "3012",
+          "source_file": "3012.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.586,
+          "duration_sec": 3.586,
+          "score": 0.2897,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "7305",
+          "source_file": "7305.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.545,
+          "duration_sec": 4.545,
+          "score": 0.2894,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "16838",
+          "source_file": "16838.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.36,
+          "duration_sec": 2.36,
+          "score": 0.289,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "11781",
+          "source_file": "11781.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.377,
+          "duration_sec": 2.377,
+          "score": 0.2885,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        },
+        {
+          "shot_id": "19434",
+          "source_file": "19434.mp4",
+          "start_sec": 0.0,
+          "end_sec": 9.258,
+          "duration_sec": 9.258,
+          "score": 0.2871,
+          "query_used": "heron looking at fish underwater",
+          "constraints": [
+            "match('heron looking at fish underwater')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 3
+        }
+      ]
+    },
+    {
+      "beat_id": 4,
+      "description": "The heron preparing to strike at the water.",
+      "narrative_excerpt": "With a swift strike,",
+      "mood": "energetic",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron striking water"
+          }
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron striking water"
+          }
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "12050",
+          "source_file": "12050.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.64,
+          "duration_sec": 3.64,
+          "score": 0.3022,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "11781",
+          "source_file": "11781.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.377,
+          "duration_sec": 2.377,
+          "score": 0.309,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "5846",
+          "source_file": "5846.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.92,
+          "duration_sec": 2.92,
+          "score": 0.3031,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "19068",
+          "source_file": "19068.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.4,
+          "duration_sec": 2.4,
+          "score": 0.2949,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "8541",
+          "source_file": "8541.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.04,
+          "duration_sec": 1.04,
+          "score": 0.2945,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "16604",
+          "source_file": "16604.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.001,
+          "duration_sec": 1.001,
+          "score": 0.2942,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "3012",
+          "source_file": "3012.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.586,
+          "duration_sec": 3.586,
+          "score": 0.2923,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        },
+        {
+          "shot_id": "14630",
+          "source_file": "14630.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.336,
+          "duration_sec": 3.336,
+          "score": 0.2923,
+          "query_used": "heron striking water",
+          "constraints": [
+            "match('heron striking water')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 4
+        }
+      ]
+    },
+    {
+      "beat_id": 5,
+      "description": "The heron successfully catching a fish in its beak.",
+      "narrative_excerpt": "it captures its meal,",
+      "mood": "dramatic",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron catching fish"
+          }
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron catching fish"
+          }
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "3012",
+          "source_file": "3012.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.586,
+          "duration_sec": 3.586,
+          "score": 0.3121,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "19068",
+          "source_file": "19068.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.4,
+          "duration_sec": 2.4,
+          "score": 0.2961,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "9722",
+          "source_file": "9722.mp4",
+          "start_sec": 0.0,
+          "end_sec": 6.881,
+          "duration_sec": 6.881,
+          "score": 0.2959,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "8541",
+          "source_file": "8541.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.04,
+          "duration_sec": 1.04,
+          "score": 0.294,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "9592",
+          "source_file": "9592.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.969,
+          "duration_sec": 1.969,
+          "score": 0.2937,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "16604",
+          "source_file": "16604.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.001,
+          "duration_sec": 1.001,
+          "score": 0.2918,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "15147",
+          "source_file": "15147.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.671,
+          "duration_sec": 4.671,
+          "score": 0.2904,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        },
+        {
+          "shot_id": "12050",
+          "source_file": "12050.mp4",
+          "start_sec": 0.0,
+          "end_sec": 3.64,
+          "duration_sec": 3.64,
+          "score": 0.2891,
+          "query_used": "heron catching fish",
+          "constraints": [
+            "match('heron catching fish')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 5
+        }
+      ]
+    },
+    {
+      "beat_id": 6,
+      "description": "A slow-motion shot of the heron with the fish in its beak, highlighting its grace.",
+      "narrative_excerpt": "showcasing the elegance and precision of a master fisherman.",
+      "mood": "dramatic",
+      "query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron elegance precision"
+          }
+        }
+      },
+      "final_query": {
+        "op": "topk",
+        "k": 8,
+        "input": {
+          "op": "with_object",
+          "object": "bird",
+          "min_count": 1,
+          "input": {
+            "op": "match",
+            "text": "heron elegance precision"
+          }
+        }
+      },
+      "repair_attempts": 0,
+      "coverage_status": "ok",
+      "candidates": [
+        {
+          "shot_id": "16838",
+          "source_file": "16838.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.36,
+          "duration_sec": 2.36,
+          "score": 0.2835,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "17703",
+          "source_file": "17703.mp4",
+          "start_sec": 0.0,
+          "end_sec": 7.12,
+          "duration_sec": 7.12,
+          "score": 0.2712,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "9592",
+          "source_file": "9592.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.969,
+          "duration_sec": 1.969,
+          "score": 0.2675,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "1874",
+          "source_file": "1874.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.72,
+          "duration_sec": 4.72,
+          "score": 0.2666,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "15147",
+          "source_file": "15147.mp4",
+          "start_sec": 0.0,
+          "end_sec": 4.671,
+          "duration_sec": 4.671,
+          "score": 0.2665,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "19068",
+          "source_file": "19068.mp4",
+          "start_sec": 0.0,
+          "end_sec": 2.4,
+          "duration_sec": 2.4,
+          "score": 0.2659,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "614",
+          "source_file": "614.mp4",
+          "start_sec": 0.0,
+          "end_sec": 1.001,
+          "duration_sec": 1.001,
+          "score": 0.2648,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        },
+        {
+          "shot_id": "15020",
+          "source_file": "15020.mp4",
+          "start_sec": 0.0,
+          "end_sec": 7.631,
+          "duration_sec": 7.631,
+          "score": 0.2639,
+          "query_used": "heron elegance precision",
+          "constraints": [
+            "match('heron elegance precision')",
+            "with_object('bird', min_count=1)"
+          ],
+          "beat_id": 6
+        }
+      ]
+    }
+  ]
+}

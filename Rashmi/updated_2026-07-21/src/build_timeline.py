@@ -48,7 +48,7 @@ def select_and_trim(candidates, target_duration):
     """Pick the best-fitting candidate for a target duration, from the
     already coherence-reranked candidate list (so earlier = LLM-preferred).
     Prefer the first candidate long enough to trim down to the target --
-    per Yueting's guidance, shots get trimmed to fit the narration, the
+    per the advisor's guidance, shots get trimmed to fit the narration, the
     narration never gets stretched to fit a shot. If nothing is long enough,
     fall back to the longest available candidate (best effort; that beat's
     video will end up shorter than its narration)."""
