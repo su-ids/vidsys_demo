@@ -1,0 +1,91 @@
+:root {
+  --bg: #1b1b1d;
+  --panel: #232326;
+  --panel-alt: #1f1f22;
+  --border: #000000;
+  --divider: #333338;
+  --text: #d8d8db;
+  --muted: #8a8a8e;
+  --accent: #e8823c;
+  --accent-dim: #6b4a2c;
+  --blue: #4a7fb5;
+  --danger: #c0563a;
+  --ok: #5a9c6e;
+
+  color-scheme: dark;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: #333336;
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #3d3d40;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1101;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #f2934f;
+}
+
+input[type='text'], textarea {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--panel-alt);
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  padding: 6px 8px;
+}
+
+input[type='checkbox'] {
+  accent-color: var(--accent);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--panel-alt);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--divider);
+  border-radius: 5px;
+}
