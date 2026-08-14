@@ -133,7 +133,7 @@ subprocess, for the same faiss/torch-in-one-process reason). Two dev
 servers, run in separate terminals:
 
 ```bash
-# Terminal 1 — backend (from Rashmi/, with venv activated)
+# Terminal 1 — backend (from Edwin-video_editor_with_UI/, with venv activated)
 uvicorn src.server:app --reload --port 8000
 
 # Terminal 2 — frontend
