@@ -43,9 +43,28 @@ git — they're large, regenerable, and excluded by `.gitignore` (`data/`,
 - **Build the index yourself** from a fresh VSPD download (one-time, see step
   4 below — the full-library embedding step takes a while on CPU, see the
   timing note in `README.md`'s "One-time indexing" section).
-- **Copy an already-built `data/` folder** from someone who's already run the
-  indexing step (e.g. over a shared drive, not git) — this avoids
-  re-embedding ~20,000 shots from scratch. Ask whoever set this up first.
+- **Download the pre-built index (recommended)** — already-built
+  `embeddings/` and `index/` folders (46 MB + 41 MB) are shared here, so you
+  don't need to re-embed ~20,000 shots from scratch:
+  https://drive.google.com/drive/folders/1jbjs3GtgY3jdmHo9CxeTtEjGO1MnXdnT?usp=sharing
+
+  Download both folders from that link and place them directly under this
+  project's `data/` directory, so you end up with:
+  ```
+  Edwin-video_editor_with_UI/
+    data/
+      embeddings/
+        embeddings.npy
+        embeddings_meta.json
+        shot_tags.json
+      index/
+        shots.faiss
+        shots.db
+  ```
+  (`data/` doesn't exist yet in a fresh checkout — create it if needed.)
+  This covers the VSPD corpus only; retrieval works with just this, no
+  further indexing required. The optional Pexels corpus (step 4) still
+  needs to be built separately if you want it.
 
 Either way, once `data/embeddings/` and `data/index/` exist, you don't need
 to touch indexing again unless the shot library changes.
@@ -72,7 +91,7 @@ cp .env.example .env
 
 **Never commit `.env`** — it's already gitignored.
 
-## 4. One-time indexing (skip if you copied a pre-built `data/`)
+## 4. One-time indexing (skip if you downloaded the pre-built `data/` from step 2)
 
 ```bash
 python3 src/build_full_vspd_index.py   # embed all shots (CLIP, 3-frame pooling)
