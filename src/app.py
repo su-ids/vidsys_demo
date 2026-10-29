@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import subprocess
 import sys
@@ -273,4 +274,6 @@ with gr.Blocks(title="Narrative Video Synthesis") as demo:
     )
 
 if __name__ == "__main__":
-    demo.launch(share=True)
+    # Local only by default. A public Gradio link would let anyone run the
+    # pipeline on your API keys, so it has to be turned on explicitly.
+    demo.launch(share=os.environ.get("GRADIO_SHARE") == "1")
