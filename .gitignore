@@ -20,3 +20,7 @@ output/
 
 # OS clutter
 .DS_Store
+
+# Local symlinks to a shared setup
+/venv
+/data
