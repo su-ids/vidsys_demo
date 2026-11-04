@@ -10,7 +10,6 @@ __pycache__/
 
 # Node / frontend
 node_modules/
-frontend/dist/
 
 # Large / regenerable data (see docs/RUNNING_THE_UI.md for how to get it)
 data/
@@ -24,3 +23,6 @@ output/
 # Local symlinks to a shared setup
 /venv
 /data
+
+# R
+.Rhistory

@@ -76,6 +76,18 @@ searches both and keeps whichever clips score best.
 
 ## Quick start
 
+> **New here?** Start with **[`how_to_run/`](how_to_run/)**: supported platforms, requirements, both ways
+> to run VidSys, and a screenshot tutorial.
+
+### No terminal (Mac or Windows)
+
+Follow **[SETUP.md](SETUP.md)**: install Python, download this repo and the VSPD videos, then
+double-click **`Start VidSys.command`** (Mac) or **`Start VidSys.bat`** (Windows). The launcher
+installs everything, asks for your API key, downloads the search index and opens the editor in
+your browser.
+
+### From the terminal (developers)
+
 **Prerequisites:** Python 3.13, Node.js 18+, `ffmpeg` on your `PATH`, and an
 [OpenRouter](https://openrouter.ai) API key (used for all LLM calls). A Pexels API key is only
 needed for the optional Pexels corpus.
@@ -99,6 +111,9 @@ python3 src/build_index.py
 # 4. Run the editor (two terminals)
 uvicorn src.server:app --reload --port 8000
 cd frontend && npm install && npm run dev      # then open http://localhost:5173
+
+# 5. (optional) Share a public link with others
+cloudflared tunnel --url http://localhost:5173  # prints a https://….trycloudflare.com URL
 ```
 
 The full setup guide, including the dataset download, the optional Pexels corpus and
@@ -133,6 +148,11 @@ vidsys_demo/
 │   ├── build_*_index.py  download_clips.py  segment_shots.py  embed_shots.py  tag_shots_clip.py
 │   └── eval_*.py  compare_methods_examples.py  detect_objects.py  verify_objects_owlv2.py
 │                             Retrieval-method comparisons and quality metrics
+├── how_to_run/               How to run VidSys: platforms, requirements, setup
+│   └── tutorial_screenshots/ Step-by-step Scribe screenshots
+├── SETUP.md                  No-terminal setup guide (Mac / Windows)
+├── Start VidSys.command/.bat Double-click launchers
+├── scripts/launcher.py       Setup + start logic used by the launchers
 ├── frontend/                 React + TypeScript + Vite editor
 ├── docs/
 │   ├── screenshots/

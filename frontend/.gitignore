@@ -8,7 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-dist
+# dist is committed so the launchers work without Node.js (rebuild with: npm run build)
 dist-ssr
 *.local
 

@@ -19,3 +19,5 @@ sentencepiece>=0.1.99
 protobuf>=4.25.0
 gtts>=2.5.0
 gradio>=6.0.0
+gdown>=5.2.0
+static-ffmpeg>=2.13

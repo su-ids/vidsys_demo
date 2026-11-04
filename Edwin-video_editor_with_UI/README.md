@@ -264,8 +264,10 @@ so it covers all 19,613 VSPD shots in well under a minute; Pexels' much
 smaller corpus is near-instant). Takes an optional corpus argument (same
 convention as `build_index.py`). This is presence tagging, not a real
 detector — no bounding boxes, no true counts (every tagged object gets
-count=1). A real detector (OWLv2) was evaluated and works better, but runs
-~65s/shot on CPU — not viable at full-index scale. Writes
+count=1). A real detector (OWLv2) was evaluated — its per-shot detections are
+more precise, but it scored worse for retrieval (R@5=0.060 at full scale,
+see `docs/indexing_smoketest_findings.md`) and runs ~65s/shot on CPU, so
+it isn't viable at full-index scale. Writes
 `<corpus>/embeddings/shot_tags.json`, which `build_index.py` loads into
 DuckDB.
 

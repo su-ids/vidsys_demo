@@ -132,6 +132,43 @@ npm run dev
 Open `http://localhost:5173`. The Vite dev server proxies `/api` requests to
 the backend on port 8000 (see `frontend/vite.config.ts`).
 
+Not a developer? The double-click launchers in [`SETUP.md`](../SETUP.md) do all
+of this for you. They serve the built editor (`frontend/dist`) straight from the
+backend at `http://localhost:8000`, so Node.js isn't needed. After changing
+the frontend, run `npm run build` and commit `frontend/dist`.
+
+### Sharing a link so others can use it
+
+To let someone on another computer open the app, keep both servers from
+above running and start a Cloudflare quick tunnel in a third terminal
+(no account needed). If you started VidSys with the launcher instead, use
+`--url http://localhost:8000`.
+
+```bash
+# Terminal 3 — public link (install once: brew install cloudflared)
+cloudflared tunnel --url http://localhost:5173
+```
+
+After a few seconds it prints a URL like
+`https://random-words-here.trycloudflare.com`. Send that to anyone; it opens
+the same editor. Only port 5173 needs to be shared, because the frontend
+already proxies `/api` to the backend, and `vite.config.ts` already allows
+`*.trycloudflare.com` hosts.
+
+Things to know:
+
+- **The link only works while all three terminals are running** and your
+  computer is awake. Closing the tunnel ends the link.
+- **The URL changes every time** you restart `cloudflared`, so send the new one.
+- **Everyone shares one project.** There's a single `data/` folder, so two
+  people generating at once overwrite each other's beats and timeline.
+- **Runs use your OpenRouter key**, so anyone with the link spends your
+  credits. Only share it with people you trust, and stop the tunnel when done.
+
+For people on the same Wi-Fi only, you can skip the tunnel: run
+`npm run dev -- --host`, and they open `http://<your-computer's-IP>:5173`
+(find the IP with `ipconfig getifaddr en0`).
+
 ## 6. Using the UI
 
 1. Type a narrative (or click a suggested example, if

@@ -8,6 +8,8 @@ CLI scripts do, instead of drifting out of sync with a second copy of the
 logic.
 
 Run with: uvicorn src.server:app --reload --port 8000 (from the repo root)
+If frontend/dist exists (npm run build), the editor is also served at /, so
+the double-click launchers only need this one process.
 """
 import difflib
 import json
@@ -21,6 +23,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -937,3 +940,10 @@ def media_final():
     if not FINAL_VIDEO.exists():
         raise HTTPException(404, "No rendered video yet.")
     return FileResponse(FINAL_VIDEO)
+
+
+# Serve the built editor (frontend/dist) at / so a single process runs the
+# whole app. Mounted last so the /api routes above take precedence.
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+if FRONTEND_DIST.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True), name="frontend")
