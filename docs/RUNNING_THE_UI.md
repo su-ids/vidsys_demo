@@ -43,13 +43,14 @@ git — they're large, regenerable, and excluded by `.gitignore` (`data/`,
 - **Build the index yourself** from a fresh VSPD download (one-time, see step
   4 below — the full-library embedding step takes a while on CPU, see the
   timing note in `docs/pipeline_reference.md`'s "One-time indexing" section).
-- **Download the pre-built index (recommended)** — already-built
-  `embeddings/` and `index/` folders (46 MB + 41 MB) are shared here, so you
+- **Download the pre-built index (recommended)**: already-built
+  `embeddings/` and `index/` folders are shared as one zip (76 MB), so you
   don't need to re-embed ~20,000 shots from scratch:
-  https://drive.google.com/drive/folders/1jbjs3GtgY3jdmHo9CxeTtEjGO1MnXdnT?usp=sharing
+  [`vidsys-index.zip`](https://drive.google.com/file/d/19Vutb6fUq0hsSjEGnRSvW2-c1pWoe5bK/view?usp=sharing)
+  (the `Start VidSys` launchers download this automatically).
 
-  Download both folders from that link and place them directly under this
-  project's `data/` directory, so you end up with:
+  Unzip it and merge the `data` folder inside into this project's `data/`
+  directory, so you end up with:
   ```
   vidsys_demo/
     data/
