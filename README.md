@@ -166,9 +166,7 @@ vidsys_demo/
 │   ├── coherence_rerank_ab_test.md     Does LLM reranking help? (10-narrative A/B)
 │   └── ...
 ├── notebooks/owlv2.ipynb     OWLv2 object-detection exploration
-├── examples/sample_run/      Real beats / candidates / timeline JSON from a sample run
-├── Edwin-video_editor_with_UI/   ⎫ original per-person folders, kept for reference;
-└── Rashmi/                       ⎭ everything above was merged from these
+└── examples/sample_run/      Real beats / candidates / timeline JSON from a sample run
 ```
 
 Large and regenerable data (`data/`, `output/`, videos, embeddings) and secrets (`.env`) are not

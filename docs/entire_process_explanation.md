@@ -55,7 +55,7 @@ Documented directly from hands-on use, in `PROJECT_STATUS.md`:
 
 - **CLIP always returns *a* best guess, even when nothing actually matches.** There's no "I don't know." Concrete example caught in testing: a beat about "a woman glancing at a grey sky in a crowd" had no real match in either library, so the system's top pick was a clip of **penguins** — an overcast sky and a loosely crowd-like grouping of animals scored close enough to fool the ranking, despite being about a completely different subject. A confident-looking score does not mean a correct match.
 - **The Pexels (human/urban) library is still small** (~289 clips) — not enough to cover most people/city scenarios, which is what drives the penguin-style failure above.
-- **The two project folders share the same underlying video data and Python environment via symlinks** (`data/` and `venv/` in this folder point back at a local copy of the `Rashmi/` folder), done deliberately to avoid re-processing ~20,000 videos twice. Worth remembering before treating these as fully independent copies, and relevant to the desktop-app packaging question in Part 7 below.
+- **`data/` and `venv/` are local-only.** They hold the video index and Python environment, are never committed, and can be shared between checkouts with symlinks to avoid re-processing ~20,000 videos. See `SETUP.md` for how to get the data.
 - **No login/access control on the shareable link yet** — anyone with the link can run it, including against real API usage/cost.
 - **Only one project can be "in progress" at a time** — starting a new story replaces the current editable project state (rendered video files themselves persist; the editable state doesn't).
 
