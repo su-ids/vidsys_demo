@@ -136,7 +136,7 @@ seconds.
 
 **Manual download links** (VidSys normally downloads these itself):
 
-- Search index, required (76 MB): [`vidsys-index.zip`](https://drive.google.com/file/d/19Vutb6fUq0hsSjEGnRSvW2-c1pWoe5bK/view?usp=sharing)
+- Search index, required (76 MB): [`vidsys-index.zip`](https://github.com/su-ids/vidsys_demo/releases/download/data-v1/vidsys-index.zip)
 - People & city footage, optional (1.6 GB): [`vidsys-pexels.zip`](https://drive.google.com/file/d/1ZfplZqanHhL_SQGtu9Z59v5awleo4XKj/view?usp=sharing)
 
 Both zips contain a `data` folder that goes inside your VidSys folder.

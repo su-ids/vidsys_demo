@@ -46,7 +46,7 @@ git — they're large, regenerable, and excluded by `.gitignore` (`data/`,
 - **Download the pre-built index (recommended)**: already-built
   `embeddings/` and `index/` folders are shared as one zip (76 MB), so you
   don't need to re-embed ~20,000 shots from scratch:
-  [`vidsys-index.zip`](https://drive.google.com/file/d/19Vutb6fUq0hsSjEGnRSvW2-c1pWoe5bK/view?usp=sharing)
+  [`vidsys-index.zip`](https://github.com/su-ids/vidsys_demo/releases/download/data-v1/vidsys-index.zip)
   (the `Start VidSys` launchers download this automatically).
 
   Unzip it and merge the `data` folder inside into this project's `data/`
