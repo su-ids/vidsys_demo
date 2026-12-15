@@ -11,7 +11,7 @@ __pycache__/
 # Node / frontend
 node_modules/
 
-# Large / regenerable data (see docs/RUNNING_THE_UI.md for how to get it)
+# Large / regenerable data (see docs/DEVELOPER_GUIDE.md for how to get it)
 data/
 output/
 *.mp4

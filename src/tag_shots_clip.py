@@ -8,7 +8,7 @@ multiply against embeddings already on disk, so it covers all 19,613 VSPD
 shots in well under a minute (Pexels' much smaller corpus is near-instant).
 
 This is NOT a real object detector (no bounding boxes, no true counts).
-OWLv2 (already evaluated -- see docs/indexing_smoketest_findings.md) gives
+OWLv2 (already evaluated -- see docs/notes/indexing_smoketest_findings.md) gives
 real detections but runs ~65s/shot on CPU, which is ~354 CPU-hours across
 the full index -- not viable here. This trades detection accuracy for
 being able to cover the whole library: each shot's "object count" is

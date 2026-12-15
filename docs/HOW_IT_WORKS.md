@@ -1,9 +1,8 @@
 # How It Works — Narrative Video Synthesis Explained
 
 A detailed, plain-language walkthrough of every part of the prototype: what
-it does, why each design decision was made, and what's still broken. For
-setup and quick usage, see `README.md` at the project root — this doc is the
-deep dive for anyone who wants to actually understand the system.
+it does, why each design decision was made, and what's still broken. To install and run it, see [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md); for what
+each source file does, see [`CODE_REFERENCE.md`](CODE_REFERENCE.md).
 
 ## Pipeline overview
 
@@ -44,62 +43,6 @@ output/final_video.mp4
 
 `app.py` wraps this whole pipeline in a Gradio UI and runs each stage as a
 subprocess, in the same order as above.
-
-## Setup
-
-```
-pip install -r requirements.txt
-```
-
-Create a `.env` file at the project root (see `.env.example`) with:
-- `OPENROUTER_API_KEY` — used for all LLM calls (beat planning, query
-  composition, coherence reranking, example-narrative generation)
-- `VSPD_SHOTS_DIR` — path to the full VSPD shot library on disk (only a
-  subset is copied into `data/clips_raw/`; the rest are read from here)
-
-The index (`data/embeddings/`, `data/index/`) must already be built — see
-"One-time indexing" below. Without it, nothing else in the pipeline will run.
-
-## Running it
-
-```
-python3 src/app.py
-```
-
-Opens a Gradio UI (local + a temporary public share link). Type a narrative,
-or click one of the suggested example narratives, and press Generate.
-
-Or run the pipeline from the command line, stage by stage:
-
-```
-python3 src/plan_beats.py "your narrative here"
-python3 src/retrieve_clips.py
-python3 src/rerank_coherence.py     # optional
-python3 src/build_timeline.py
-python3 src/render_video.py
-```
-
-Each stage reads/writes the same JSON files in `data/` (`beats.json` →
-`candidates.json` → `timeline.json` → `output/final_video.mp4`), so you can
-inspect intermediate output at any point.
-
-## One-time indexing
-
-Only needs to be run once (or whenever the shot library changes):
-
-```
-python3 src/build_full_vspd_index.py   # embed all shots (CLIP, 3-frame pooling)
-python3 src/build_index.py             # build FAISS index + DuckDB tables
-python3 src/tag_shots_clip.py          # tag shots with objects/attributes
-python3 src/build_index.py             # re-run to load the tags into DuckDB
-python3 src/generate_example_narratives.py   # optional: on-ramp examples
-```
-
-`build_index.py` is run twice deliberately: once for the base FAISS/DuckDB
-index right after embedding, and again after tagging to load the
-`shot_objects`/`shot_attributes` tables (it's idempotent — safe to re-run).
-
----
 
 ## How it works, in plain terms
 
@@ -235,7 +178,7 @@ independently.
 **This was directly tested, not just assumed to help** — a fair A/B test
 across 10 different narratives, holding retrieval identical and only
 toggling this step on/off, measured by average visual distance between
-consecutive shots (see `docs/coherence_rerank_ab_test.md`). Result: 3
+consecutive shots (see `docs/notes/coherence_rerank_ab_test.md`). Result: 3
 narratives improved, 4 got worse, 3 had no effect at all. Only 20% of all
 beats tested actually ended up with a different final clip than plain
 retrieval alone would have picked — the reasoning behind each choice sounds
@@ -297,7 +240,7 @@ every session.
 
 ### 10. Quality metrics — an open, unfinished question
 
-There's no single agreed "is this a good video" score yet. `docs/what_makes_a_good_video.md`
+There's no single agreed "is this a good video" score yet. `docs/notes/what_makes_a_good_video.md`
 proposes a rubric (per-shot relevance, cross-shot coherence, sequence
 alignment, narration-timing fit, narrative coverage, camera-language
 consistency), based on published work on this same dataset plus what's
@@ -308,185 +251,6 @@ combined number, since how to weight them against each other is still an
 open question, not something to guess at in code.
 
 ---
-
-## File-by-file reference
-
-### Core pipeline (run in this order)
-
-**`plan_beats.py`**
-Splits a narrative into ordered beats using an LLM (see sections 1-4
-above): clause-level splitting, verbatim narrative excerpts with a
-deterministic fallback, a structured query per beat with grammar validation,
-a single narrative-wide subject-continuity decision applied in code, and a
-step that forces each beat's search text to match its own description so
-the two can't silently disagree.
-
-**`retrieve_clips.py`**
-For each beat, compiles and runs its `query` expression against the index
-via `clipset.compile_query_with_repair()`. If a query's constraints leave
-too few/weak candidates, the repair loop drops the outermost constraint and
-recompiles automatically. Writes `data/candidates.json` (up to 8 ranked
-candidates per beat) and appends one line per beat to
-`data/trajectory.jsonl` (query, repair attempts, coverage status, top
-choice — a debugging trail without needing to re-run anything).
-
-**`rerank_coherence.py`**
-Optional step (see section 6). Tags each candidate shot with CLIP zero-shot
-labels, then asks an LLM to pick one shot per beat considering the whole
-narrative sequence. Tested and found not to reliably help — see
-`docs/coherence_rerank_ab_test.md`.
-
-**`build_timeline.py`**
-Generates real narration audio (gTTS) from each beat's `narrative_excerpt`,
-measures its actual duration, and selects/trims/splices shots to match it
-(the three-tier logic in section 7). Each beat in the output has a
-`segments` list (usually one clip, sometimes two if splicing was needed) —
-not a single clip field, so a beat can represent more than one shot glued
-together. Writes `data/timeline.json`.
-
-**`render_video.py`**
-Assembles the final video with ffmpeg (section 8): trims each segment,
-concatenates a beat's segments together if it has more than one, holds the
-last frame if still short of the narration length, muxes with narration
-audio, then concatenates every beat using ffmpeg's concat filter. Writes
-`output/final_video.mp4`.
-
-**`app.py`**
-Gradio UI. Runs each of the above scripts as a subprocess (not as direct
-function imports — some of them, `build_index.py` in particular, import
-`faiss`, which segfaults if loaded in the same process as
-`torch`/`transformers`). Includes an "Improve a Shot" section to browse a
-beat's other candidates and manually swap one in, then re-render (this
-edits `candidates.json`, upstream of the `segments` schema, so it doesn't
-need to know about splicing — though it doesn't yet let you choose which
-candidate becomes a *filler* clip specifically). Loads on-ramp example
-narratives from `data/example_narratives.json` if present (section 9).
-
-### ClipSet declarative query layer
-
-**`clipset.py`**
-The retrieval query language and engine (section 4). A "ClipSet" is just a
-list of candidate dicts; each function takes a ClipSet (or enough context
-to build one) and returns a new ClipSet, so queries compose by nesting:
-- `match(text, k)` — CLIP similarity search, the base of every query.
-- `with_object(clipset, object, min_count)` — filter to shots tagged with a
-  given object (backed by the `shot_objects` DuckDB table).
-- `with_attribute(clipset, attribute, value)` — filter by a precomputed
-  attribute like time of day or shot type (`shot_attributes` table).
-- `topk(clipset, k)` — truncate to the best k by score.
-- `compile_query(expr, ...)` — walks a nested query expression (the JSON
-  tree `plan_beats.py`'s LLM composes) and evaluates it.
-- `compile_query_with_repair(expr, ...)` — compiles, and if the result is
-  empty/weak (fewer than 2 candidates, or top score below 0.20), relaxes
-  the query (drops its outermost constraint) and recompiles, up to 3
-  times.
-
-**`vocab.py`**
-The fixed object vocabulary (30 words, picked for VSPD's nature-documentary
-content) and attribute vocabulary (`time_of_day`, `shot_type`,
-`camera_motion`, each with a few allowed values). Shared by
-`tag_shots_clip.py` (what gets tagged) and `plan_beats.py` (what the LLM is
-allowed to query for) — kept in one place so they can never drift apart.
-The vocabulary is broad-category only (e.g. "animal", "predator" — no
-species-level words), which is a known, real limitation: two visually
-different animals in the same broad category are indistinguishable to
-`with_object()`, regardless of how well continuity or query-text fixes
-work upstream.
-
-**`tag_shots_clip.py`**
-One-time indexing job: tags every shot in the index with objects/attributes
-using CLIP zero-shot classification against `vocab.py`'s vocabularies,
-reusing the embeddings already computed by `build_full_vspd_index.py` (no
-video decoding needed — just a matrix multiply, so it covers all 19,613
-shots in well under a minute). This is presence tagging, not a real
-detector — no bounding boxes, no true counts (every tagged object gets
-count=1), and it can genuinely mistag a shot (a distinctive marking or
-texture can score close to an unrelated category). A real detector (OWLv2)
-was evaluated for this — see "Known issues" below.
-
-**`generate_example_narratives.py`**
-Generates 100 "on-ramp" example narratives grounded in what's actually
-well-represented in the library (section 9). Writes
-`data/example_narratives.json`; `app.py` randomly samples 6 of them per
-app launch.
-
-**`eval_beat_coherence.py`**
-Standalone script that measures how visually smooth a rendered timeline's
-shot sequence is (average CLIP embedding distance between consecutive
-shots, flattened across every segment in every beat) — the metric used to
-evaluate `rerank_coherence.py` in `docs/coherence_rerank_ab_test.md`.
-Explicitly not a validated "good video" metric on its own — one data point,
-not ground truth (see that doc's caveats).
-
-**`eval_quality_metrics.py`**
-Prototype implementing 5 of the 6 rubric items from
-`docs/what_makes_a_good_video.md` (relevance, coherence, sequence
-alignment, timing fit, narrative coverage) against real pipeline output.
-Personal exploration of the open "how do we score a generated video"
-question — not a finished or official answer.
-
-### Indexing / one-time setup
-
-**`build_full_vspd_index.py`**
-Embeds all 19,613 VSPD shots using CLIP with 3-frame mean-pooling (start/
-middle/end frame, averaged and renormalized — the best-value config found
-during method evaluation, see the findings doc). Deliberately does not
-import `faiss` in the same process (faiss + torch can segfault together).
-Writes `data/embeddings/embeddings.npy` + `embeddings_meta.json` and
-`data/shots/shots.json`.
-
-**`build_index.py`**
-Builds the FAISS `IndexFlatIP` index and DuckDB tables from the embeddings:
-`shots` (core metadata), plus `shot_objects`/`shot_attributes` if
-`tag_shots_clip.py` has been run. Safe to re-run any time the underlying
-data changes.
-
-**`embed_shots.py`**, **`download_clips.py`**, **`segment_shots.py`**
-Superseded by the VSPD-based indexing above. These were the original
-small-scale pipeline for a Pexels-sourced clip library: download stock
-clips (`download_clips.py`), split them into shots with PySceneDetect
-(`segment_shots.py`), embed with a single frame per shot (`embed_shots.py`).
-Kept for reference, not part of the current production path.
-
-**`detect_objects.py`**
-Superseded by `tag_shots_clip.py`. An earlier OWLViT-based object tagger
-(OWLViT is an older, weaker open-vocabulary detector than OWLv2) that wrote
-to `data/embeddings/objects.json`. Never actually run at full scale.
-
-### Verification / QA
-
-**`verify_objects_owlv2.py`**
-Runs OWLv2 (a real, slower, more accurate open-vocabulary detector) only on
-the segments actually selected for a rendered video — fast enough to be
-worth running on a small set, unlike tagging the whole 19,613-shot library.
-A sanity check on the final output, separate from `with_object()`'s job of
-filtering candidates during retrieval.
-
-**`test_query.py`**
-Standalone single-query sanity check: give it one text string, see the top
-matches straight from the live index, no LLM/narrative/beats involved.
-Uses `clipset.match()`/`topk()` directly.
-
-### Research / evaluation scripts (not part of the production pipeline)
-
-These were used to compare indexing/retrieval methods before choosing
-CLIP + 3-frame pooling; see `docs/indexing_smoketest_findings.md` for the
-full writeup and results.
-
-- **`eval_vspd_smoketest.py`** — shared utilities (frame extraction,
-  vocabulary building, Recall@K scoring) used by the eval scripts below.
-- **`eval_vspd_embedding_siglip.py`** — SigLIP single-frame embedding eval.
-- **`eval_vspd_multiframe_pooling.py`** — CLIP multi-frame pooling eval
-  (start/middle/end frames, mean-pooled).
-- **`eval_vspd_multiframe_siglip.py`** — SigLIP + multi-frame pooling eval.
-- **`eval_vspd_object_detection_yolo.py`** — YOLOv8n (fixed-vocabulary
-  detector) eval.
-- **`eval_vspd_object_detection_dino.py`** — Grounding DINO (open-vocab
-  detector) eval.
-- **`eval_vspd_object_detection_owlv2.py`** — OWLv2 (open-vocab detector)
-  eval.
-- **`compare_methods_examples.py`** — side-by-side qualitative comparison
-  of methods on a few example queries.
 
 ## Known issues and limitations
 
@@ -505,7 +269,7 @@ full writeup and results.
   directly (vocabulary only covers 57% of real captions; VSPD's captions
   are narrative prose, not object lists, which caps any word-matching
   method regardless of vocabulary). Full writeup and the corrected numbers
-  are in `docs/indexing_smoketest_findings.md`, marked superseded rather
+  are in `docs/notes/indexing_smoketest_findings.md`, marked superseded rather
   than deleted so the reasoning trail stays visible.
 - **Subject continuity still has a known gap**: the LLM sometimes excludes
   a beat describing the environment/aftermath around a subject (without
@@ -524,31 +288,8 @@ full writeup and results.
   yet target which candidate becomes a filler clip when a beat has more
   than one segment.
 
-## Data directory
+## Further reading
 
-- `data/embeddings/` — CLIP embeddings + metadata for the full index, plus
-  `shot_tags.json` (object/attribute tags).
-- `data/index/` — `shots.faiss` (vector index) and `shots.db` (DuckDB:
-  `shots`, `shot_objects`, `shot_attributes` tables).
-- `data/shots/` — shot manifest (`shots.json`).
-- `data/clips_raw/` — a local subset of shot video files (the rest are
-  read from `VSPD_SHOTS_DIR`).
-- `data/beats.json`, `candidates.json`, `timeline.json` — per-run pipeline
-  state, overwritten each time the pipeline runs.
-- `data/trajectory.jsonl` — append-only log, one record per beat per
-  retrieval run.
-- `data/example_narratives.json` — 100 on-ramp examples for the UI (6
-  randomly shown per app launch).
-- `output/final_video.mp4` — the rendered result.
-
-## Docs
-
-- `docs/indexing_smoketest_findings.md` — full writeup of the indexing
-  method comparison (why CLIP + 3-frame pooling was chosen), including the
-  corrected OWLv2 result.
-- `docs/pipeline_walkthrough.md` — step-by-step runnable guide with real
-  command output.
-- `docs/what_makes_a_good_video.md` — research notes on video quality
-  evaluation criteria (preliminary, not the official criteria).
-- `docs/coherence_rerank_ab_test.md` — the 10-narrative A/B test of
-  whether coherence reranking actually helps (it doesn't, reliably).
+- [`CODE_REFERENCE.md`](CODE_REFERENCE.md): file-by-file reference and the `data/` folder layout
+- [`PIPELINE_WALKTHROUGH.md`](PIPELINE_WALKTHROUGH.md): run each stage by hand with real example output
+- [`notes/`](notes/): research results and project history

@@ -1,23 +1,16 @@
 # Narrative → Video Pipeline: How to Run It
 
-Quick reference for running the full pipeline end-to-end and explaining each step to teammates. Uses the winning setup from the indexing evaluation (see `indexing_smoketest_findings.md` for the full comparison and why these were chosen): **CLIP with 3-frame mean-pooling for retrieval**, **OWLv2 for verification**.
+Running the pipeline from the command line, one stage at a time, with real example output. Uses the winning setup from the indexing evaluation (see `notes/indexing_smoketest_findings.md` for the full comparison and why these were chosen): **CLIP with 3-frame mean-pooling for retrieval**, **OWLv2 for verification**.
 
 Six steps: **Plan → Retrieve → Rerank → Timeline → Verify → Render.**
 
 ---
 
-## One-time setup (already done, listed for reference)
+## Before you start
 
-The full VSPD shot library — **all 19,613 shots**, not just a test subset — is indexed once; this doesn't need to be repeated per narrative:
-
-```
-python3 src/build_full_vspd_index.py    # CLIP-embeds every shot using 3-frame mean-pooling (start/middle/end)
-python3 src/build_index.py              # builds the FAISS + DuckDB index from those embeddings
-```
-
-`build_full_vspd_index.py` samples 3 frames per shot instead of just the middle one and averages their embeddings — this measurably improved recall over single-frame embedding in the evaluation (see "Multi-frame pooling" in `indexing_smoketest_findings.md`), for a modest one-time indexing cost (~30 min for the full 19,613 shots).
-
-Note: only a subset of shots are physically copied into `data/clips_raw` — most of the 19,613 shots live only in the external VSPD download (path set via `VSPD_SHOTS_DIR` in `.env`). `render_video.py` and `rerank_coherence.py` both check `data/clips_raw` first and automatically fall back to the external path, so this doesn't need to be handled manually.
+You need a working install and a built (or downloaded) search index. See
+[`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md). Shots not copied into
+`data/clips_raw` are read from `VSPD_SHOTS_DIR` automatically.
 
 ---
 

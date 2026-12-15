@@ -19,7 +19,7 @@ Before writing the real pipeline, we ran a **bake-off** between different ways o
 | **Object detection (Grounding DINO / OWLv2)** | Open-vocabulary object detection — can look for *any* word, not just a fixed list | Better, but very slow (about a minute per clip) |
 | **CLIP embeddings** | An AI that turns both pictures and sentences into comparable "coordinates," so you can measure how close a sentence is to a video frame | **Winner** — beat the others by 6-8x on recall |
 
-We then improved the winner further: instead of embedding just *one* frame of a clip, we sampled the start, middle, and end frame and averaged them ("3-frame pooling"). That extra step meaningfully improved accuracy again. This comparison work and its numbers live in `docs/indexing_smoketest_findings.md`.
+We then improved the winner further: instead of embedding just *one* frame of a clip, we sampled the start, middle, and end frame and averaged them ("3-frame pooling"). That extra step meaningfully improved accuracy again. This comparison work and its numbers live in `docs/notes/indexing_smoketest_findings.md`.
 
 **Why this mattered:** it meant every later step of the project could be built on a matching method we'd already proven was the best one available, instead of guessing.
 

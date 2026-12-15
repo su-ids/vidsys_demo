@@ -1,158 +1,10 @@
-# Narrative Video Synthesis
+# Code reference
 
-Takes a plain-language narrative and automatically produces a short video by
-retrieving and assembling real clips from a video library, with a continuous
-voiceover reading the original narrative — plus a DaVinci Resolve-style
-editing UI for fine-tuning the result by hand.
+What each source file in `src/` does, and what lives in `data/`. For how the
+pieces fit together and why, see [`HOW_IT_WORKS.md`](HOW_IT_WORKS.md); to
+install, build the index and run, see [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md).
 
-Two video corpora are searched together: **VSPD** (19,613 BBC/Attenborough-
-style nature-documentary shots) and a smaller **Pexels**-sourced corpus of
-everyday human/urban footage, added because VSPD alone has no good matches
-for narratives involving people or cities. Retrieval merges results from
-both by score automatically — no manual corpus selection needed.
-
-Full writeup of the indexing/retrieval method comparison that led to CLIP +
-3-frame pooling: `docs/indexing_smoketest_findings.md`. Step-by-step guide
-with real example output: `docs/pipeline_walkthrough.md`.
-
-## Pipeline overview
-
-```
-narrative (text)
-   │
-   ▼
-plan_beats.py          → splits narrative into beats; each beat gets a
-                          verbatim narrative excerpt (for voiceover) and a
-                          declarative ClipSet query (for retrieval)
-   │
-   ▼
-retrieve_clips.py       → compiles/runs each beat's query against both
-                          corpora (VSPD + Pexels, if built), with automatic
-                          query repair, and merges results by score
-   │
-   ▼
-rerank_coherence.py     → (optional) LLM picks one candidate per beat for
-                          cross-beat visual coherence, not just raw score
-   │
-   ▼
-build_timeline.py       → generates real narration audio per beat, measures
-                          its duration, trims the chosen shot to fit
-   │
-   ▼
-render_video.py          → assembles the final video with ffmpeg, narration
-                          synced to video, no truncation, no drift
-   │
-   ▼
-output/final_video.mp4
-```
-
-Two ways to drive this pipeline:
-- **`app.py`** — a Gradio UI, runs each stage as a subprocess in the order above.
-- **`server.py` + `frontend/`** — a DaVinci Resolve-style editing UI (media
-  bin / sequence timeline / viewer), see "Editing UI" below.
-
-## Setup
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-```
-
-Create a `.env` file at the project root (see `.env.example`) with:
-- `OPENROUTER_API_KEY` — used for all LLM calls (beat planning, query
-  composition, coherence reranking, example-narrative generation)
-- `VSPD_SHOTS_DIR` — path to the full VSPD shot library on disk (only a
-  subset is copied into `data/clips_raw/`; the rest are read from here).
-  VSPD is downloadable from the RATV repo: https://github.com/RATVDemo/RATV
-- `PEXELS_API_KEY` — only needed if you build the optional Pexels corpus
-  (see below)
-
-The index (`data/embeddings/`, `data/index/`) must already be built — see
-"One-time indexing" below. Without it, nothing else in the pipeline will run.
-
-## One-time indexing
-
-Only needs to be run once (or whenever a shot library changes):
-
-```bash
-# VSPD (primary corpus, required)
-python3 src/build_full_vspd_index.py   # embed all shots (CLIP, 3-frame pooling), ~7.5hr on CPU
-python3 src/build_index.py             # build FAISS index + DuckDB tables
-python3 src/tag_shots_clip.py          # tag shots with objects/attributes
-python3 src/build_index.py             # re-run to load the tags into DuckDB
-python3 src/generate_example_narratives.py   # optional: on-ramp examples for app.py
-
-# Pexels (optional second corpus, for human/urban content VSPD doesn't have)
-python3 src/download_clips.py               # needs PEXELS_API_KEY, fetches ~200 clips
-python3 src/build_pexels_index.py            # segment + embed (3-frame pooling, same as VSPD)
-python3 src/build_index.py pexels            # build FAISS/DuckDB for this corpus
-python3 src/tag_shots_clip.py pexels         # tag this corpus too
-python3 src/build_index.py pexels            # re-run to load the tags
-```
-
-`build_index.py` is run twice per corpus deliberately: once for the base
-FAISS/DuckDB index right after embedding, and again after tagging to load
-the `shot_objects`/`shot_attributes` tables (it's idempotent — safe to
-re-run). The Pexels corpus is entirely optional and independent — retrieval
-works fine with VSPD alone; if Pexels' index/tags don't exist, retrieval and
-`with_object`/`with_attribute` filtering silently skip that corpus rather
-than erroring.
-
-## Running it
-
-```bash
-python3 src/app.py
-```
-
-Opens a Gradio UI (local + a temporary public share link). Type a
-narrative, or click one of the suggested example narratives, and press
-Generate.
-
-Or run the pipeline from the command line, stage by stage:
-
-```bash
-python3 src/plan_beats.py "your narrative here"
-python3 src/retrieve_clips.py
-python3 src/rerank_coherence.py     # optional
-python3 src/build_timeline.py
-python3 src/render_video.py
-```
-
-Each stage reads/writes the same JSON files in `data/` (`beats.json` →
-`candidates.json` → `timeline.json` → `output/final_video.mp4`), so you can
-inspect intermediate output at any point.
-
-## Editing UI (media bin / sequence / viewer)
-
-A React frontend styled after DaVinci Resolve — **Bin** (per-beat candidate
-clips), **Viewer** (preview), **Sequence** (drag-reorderable timeline, with
-a right-click menu per shot) — backed by a small FastAPI server that runs
-the same pipeline scripts as `app.py` (each stage still runs as its own
-subprocess, for the same faiss/torch-in-one-process reason). Two dev
-servers, run in separate terminals:
-
-```bash
-# Terminal 1 — backend (from the repo root, with venv activated)
-uvicorn src.server:app --reload --port 8000
-
-# Terminal 2 — frontend
-cd frontend
-npm install   # first time only
-npm run dev
-```
-
-Open `http://localhost:5173`. The Vite dev server proxies `/api` to the
-backend on port 8000. Type a narrative and click Generate; click a
-candidate clip in the Bin to preview it, its "Use" button (or drag it onto
-the Sequence) to assign it to that beat; drag Sequence blocks to reorder,
-right-click one for more options (preview / swap / reset to auto / remove
-from sequence); click Render to (re)build `output/final_video.mp4`, then
-download or watch it in the Viewer.
-
----
-
-## File-by-file reference
+## Source files
 
 ### Core pipeline (run in this order)
 
@@ -334,7 +186,7 @@ corpus: `python3 src/test_query.py "a lady walking" pexels`.
 ### Research / evaluation scripts (not part of the production pipeline)
 
 These were used to compare indexing/retrieval methods before choosing
-CLIP + 3-frame pooling; see `docs/indexing_smoketest_findings.md` for the
+CLIP + 3-frame pooling; see `docs/notes/indexing_smoketest_findings.md` for the
 full writeup and results.
 
 - **`eval_vspd_smoketest.py`** — shared utilities (frame extraction,
@@ -351,6 +203,18 @@ full writeup and results.
   eval — the strongest-performing detector tested.
 - **`compare_methods_examples.py`** — side-by-side qualitative comparison
   of methods on a few example queries.
+
+- **`eval_beat_coherence.py`** — measures how visually smooth a rendered
+  timeline is (average CLIP distance between consecutive shots); the metric
+  used in [`notes/coherence_rerank_ab_test.md`](notes/coherence_rerank_ab_test.md).
+  One data point, not a validated "good video" score.
+- **`eval_quality_metrics.py`** — prototype of 5 of the 6 rubric items in
+  [`notes/what_makes_a_good_video.md`](notes/what_makes_a_good_video.md)
+  (relevance, coherence, sequence alignment, timing fit, narrative coverage).
+  Exploratory, not an official metric.
+- **`embed_shots.py`**, **`segment_shots.py`** — the original small-scale
+  pipeline (PySceneDetect shot splitting, single-frame embedding). Superseded
+  by `build_full_vspd_index.py` / `build_pexels_index.py`; kept for reference.
 
 ## Data directory
 
@@ -372,13 +236,3 @@ full writeup and results.
   retrieval run.
 - `data/example_narratives.json` — on-ramp examples for the UI.
 - `output/final_video.mp4` — the rendered result.
-
-## Docs
-
-- `docs/indexing_smoketest_findings.md` — full writeup of the indexing
-  method comparison (why CLIP + 3-frame pooling was chosen).
-- `docs/pipeline_walkthrough.md` — step-by-step runnable guide with real
-  command output.
-- `PROJECT_OVERVIEW.md` — plain-language explainer of the whole project.
-- `TECHNICAL_REPORT.md` — technical progress report on the editing UI and
-  pipeline extensions built on top of the original pipeline.

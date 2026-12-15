@@ -2,7 +2,7 @@
 
 ## Purpose of this document
 
-This is a progress report on work done on top of the existing narrative-video-synthesis pipeline (narrative → LLM beat decomposition → CLIP retrieval → coherence rerank → timeline → ffmpeg render, documented in `docs/pipeline_reference.md`). The pipeline itself — the retrieval methodology, the model comparisons, the evaluation numbers — is prior work and is not re-litigated here. This report covers what was added on top of it: a full interactive editing UI, several extensions to the pipeline itself, and a number of bugs found and fixed along the way.
+This is a progress report on work done on top of the existing narrative-video-synthesis pipeline (narrative → LLM beat decomposition → CLIP retrieval → coherence rerank → timeline → ffmpeg render, documented in `docs/CODE_REFERENCE.md`). The pipeline itself — the retrieval methodology, the model comparisons, the evaluation numbers — is prior work and is not re-litigated here. This report covers what was added on top of it: a full interactive editing UI, several extensions to the pipeline itself, and a number of bugs found and fixed along the way.
 
 ## 1. System architecture
 

@@ -15,6 +15,9 @@ VidSys is a single double-click.
 - A free **OpenRouter** account, for the AI steps. Each story you turn into a
   video costs a few cents of credit.
 
+Full system requirements (supported systems, memory, ports) are in
+[`how_to_run/`](how_to_run/README.md).
+
 ---
 
 ## Step 1: Install Python
@@ -126,8 +129,9 @@ seconds.
    reorder them, or right-click a beat for more options.
 5. Click **Render** to make the final video, then click **Download**.
 
-The full guide with every button explained is
-[`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md).
+Every button is explained in [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md),
+and the [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) walks
+through a real session.
 
 ---
 

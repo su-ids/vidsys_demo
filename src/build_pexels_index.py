@@ -2,7 +2,7 @@
 Pexels demo library (data/clips_raw/pexels_*.mp4), using the same 3-frame
 mean-pooling technique build_full_vspd_index.py uses for VSPD (the best-value
 config found in the indexing evaluation -- see
-docs/indexing_smoketest_findings.md).
+docs/notes/indexing_smoketest_findings.md).
 
 Writes to data/pexels/{shots,embeddings}/ -- a separate tree from VSPD's
 data/{shots,embeddings}/, so this can be built and rebuilt without ever

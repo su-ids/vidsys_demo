@@ -16,6 +16,19 @@ re-render, all from the browser.
 
 ![The VidSys editor with a generated sequence](how_to_run/tutorial_screenshots/06_editor_populated.jpg)
 
+## Get started
+
+| I want to... | Read |
+|---|---|
+| **Install and run it** (Mac or Windows, no terminal) | [`SETUP.md`](SETUP.md) |
+| **Learn the editor** with pictures | [Screenshot tutorial](how_to_run/tutorial_screenshots/README.md) · [printable user guide (PDF)](docs/VidSys_User_Guide.pdf) |
+| **Look up a button or panel** | [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md) |
+| **Run from the terminal / develop** | [`docs/DEVELOPER_GUIDE.md`](docs/DEVELOPER_GUIDE.md) |
+| **Understand how it works** | [How it works](#how-it-works) below, then [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
+| **Check system requirements** | [`how_to_run/`](how_to_run/README.md) |
+
+Every document is listed in [`docs/README.md`](docs/README.md).
+
 ---
 
 ## How it works
@@ -39,8 +52,8 @@ output/final_video.mp4
 keyword tagging, fixed-vocabulary object detection (YOLO), open-vocabulary detection (Grounding DINO,
 OWLv2), and image-text embeddings (CLIP, SigLIP). CLIP embeddings with **3-frame pooling** (start /
 middle / end frame) won by a wide margin (roughly 6-8x the recall of the alternatives). Details are in
-[`docs/indexing_smoketest_findings.md`](docs/indexing_smoketest_findings.md) and
-[`docs/recall_comparison_100shot.md`](docs/recall_comparison_100shot.md).
+[`docs/notes/indexing_smoketest_findings.md`](docs/notes/indexing_smoketest_findings.md) and
+[`docs/notes/recall_comparison_100shot.md`](docs/notes/recall_comparison_100shot.md).
 
 ### Video libraries
 
@@ -56,10 +69,8 @@ searches both and keeps whichever clips score best.
 
 ## The editor
 
-**New to the editor?** The step-by-step guide [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md)
-covers writing or picking a story, previewing and swapping clips, playback controls, and rendering.
-There's also a [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) of a real session, and a
-printable [illustrated user guide (PDF)](docs/VidSys_User_Guide.pdf) that covers install through download.
+A browser-based editor in the style of Premiere Pro or DaVinci Resolve. Full instructions are in
+[`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md).
 
 | Panel | What it does |
 |---|---|
@@ -80,64 +91,6 @@ printable [illustrated user guide (PDF)](docs/VidSys_User_Guide.pdf) that covers
 
 ---
 
-## Quick start
-
-> **New here?** Start with **[`how_to_run/`](how_to_run/)**: supported platforms, requirements, both ways
-> to run VidSys, and a screenshot tutorial.
-
-### No terminal (Mac or Windows)
-
-Follow **[SETUP.md](SETUP.md)**: install Python, download this repo and the VSPD videos, then
-double-click **`Start VidSys.command`** (Mac) or **`Start VidSys.bat`** (Windows). The launcher
-installs everything, asks for your API key, downloads the search index and opens the editor in
-your browser.
-
-### From the terminal (developers)
-
-**Prerequisites:** Python 3.13, Node.js 18+, `ffmpeg` on your `PATH`, and an
-[OpenRouter](https://openrouter.ai) API key (used for all LLM calls). A Pexels API key is only
-needed for the optional Pexels corpus.
-
-```bash
-# 1. Python environment
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-
-# 2. Secrets
-cp .env.example .env        # fill in OPENROUTER_API_KEY, VSPD_SHOTS_DIR (and PEXELS_API_KEY if used)
-
-# 3. Index: download and unzip the pre-built index into the repo root (it contains data/):
-#    https://github.com/su-ids/vidsys_demo/releases/download/data-v1/vidsys-index.zip
-#    or build it yourself:
-python3 src/build_full_vspd_index.py
-python3 src/build_index.py
-python3 src/tag_shots_clip.py
-python3 src/build_index.py
-
-# 4. Run the editor (two terminals)
-uvicorn src.server:app --reload --port 8000
-cd frontend && npm install && npm run dev      # then open http://localhost:5173
-
-# 5. (optional) Share a public link with others
-cloudflared tunnel --url http://localhost:5173  # prints a https://….trycloudflare.com URL
-```
-
-The full setup guide, including the dataset download, the optional Pexels corpus and
-troubleshooting, is in [`docs/RUNNING_THE_UI.md`](docs/RUNNING_THE_UI.md).
-
-You can also run the pipeline without the UI, one script at a time:
-
-```bash
-python3 src/plan_beats.py "your narrative here"
-python3 src/retrieve_clips.py
-python3 src/rerank_coherence.py     # optional
-python3 src/build_timeline.py
-python3 src/render_video.py
-```
-
----
-
 ## Repository layout
 
 ```
@@ -155,25 +108,21 @@ vidsys_demo/
 │   ├── build_*_index.py  download_clips.py  segment_shots.py  embed_shots.py  tag_shots_clip.py
 │   └── eval_*.py  compare_methods_examples.py  detect_objects.py  verify_objects_owlv2.py
 │                             Retrieval-method comparisons and quality metrics
-├── how_to_run/               How to run VidSys: platforms, requirements, setup
+├── how_to_run/               Start here: which guide to read, system requirements
 │   └── tutorial_screenshots/ Screenshot tutorial (recorded with Dubble)
-├── SETUP.md                  No-terminal setup guide (Mac / Windows)
+├── SETUP.md                  Install and run, no terminal (Mac / Windows)
 ├── Start VidSys.command/.bat Double-click launchers
 ├── scripts/launcher.py       Setup + start logic used by the launchers
 ├── frontend/                 React + TypeScript + Vite editor
-├── docs/                     Start at docs/README.md for an index of every document
-│   ├── screenshots/
-│   ├── PROJECT_OVERVIEW.md   Plain-language explanation
-│   ├── how_it_works.md       Detailed design walkthrough
-│   ├── pipeline_reference.md File-by-file pipeline reference
-│   ├── USING_THE_EDITOR.md   How to use the editor (start here)
-│   ├── VidSys_User_Guide.pdf Illustrated user guide, install to download (printable)
-│   ├── RUNNING_THE_UI.md     Full setup guide
-│   ├── TECHNICAL_REPORT.md   Editor work and bugs fixed
-│   ├── WHATS_NEW.md          Multi-track timeline, live preview, etc.
-│   ├── indexing_smoketest_findings.md  recall_comparison_100shot.md   Retrieval method results
-│   ├── coherence_rerank_ab_test.md     Does LLM reranking help? (10-narrative A/B)
-│   └── ...
+├── docs/                     Index of every document: docs/README.md
+│   ├── USING_THE_EDITOR.md   Every panel and button
+│   ├── VidSys_User_Guide.pdf Illustrated user guide (printable)
+│   ├── DEVELOPER_GUIDE.md    Terminal setup, index building, sharing a link
+│   ├── PROJECT_OVERVIEW.md   The project in plain language
+│   ├── HOW_IT_WORKS.md       Design walkthrough and known issues
+│   ├── CODE_REFERENCE.md     What each source file does, data/ layout
+│   ├── PIPELINE_WALKTHROUGH.md  Run the pipeline stage by stage
+│   └── notes/                Research results and project history
 ├── notebooks/owlv2.ipynb     OWLv2 object-detection exploration
 └── examples/sample_run/      Real beats / candidates / timeline JSON from a sample run
 ```
@@ -190,7 +139,7 @@ committed.
   the top next step.
 - **The Pexels library is small** (~290 clips), so human and urban stories have weak coverage.
 - **LLM coherence reranking is unproven.** Across 10 test narratives it helped 3, hurt 4 and changed
-  nothing in 3 ([`docs/coherence_rerank_ab_test.md`](docs/coherence_rerank_ab_test.md)).
+  nothing in 3 ([`docs/notes/coherence_rerank_ab_test.md`](docs/notes/coherence_rerank_ab_test.md)).
 - **One project at a time, and no authentication** on the backend.
 
 ---

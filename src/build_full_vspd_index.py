@@ -1,6 +1,6 @@
 """One-time job: build the full 19,613-shot VSPD shots.json manifest and
 CLIP embeddings using 3-frame mean-pooling (the best-value config found in
-the indexing evaluation -- see docs/indexing_smoketest_findings.md).
+the indexing evaluation -- see docs/notes/indexing_smoketest_findings.md).
 
 Deliberately does NOT import faiss/build_index here -- faiss and torch
 loaded in the same process can segfault (both use OpenMP, known conflict

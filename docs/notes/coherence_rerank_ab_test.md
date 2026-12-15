@@ -84,5 +84,5 @@ getting a specific ID wrong.
 ## Caveats
 
 - Sample size: 10 narratives now (up from 4), single run each — still no repeated trials to check run-to-run variance from `plan_beats.py`'s own LLM randomness feeding into retrieval. A genuinely rigorous test would rerun each narrative multiple times.
-- The coherence-distance metric is a proposed proxy from earlier research notes (`docs/what_makes_a_good_video.md`), not a previously validated measure of "good video."
+- The coherence-distance metric is a proposed proxy from earlier research notes (`docs/notes/what_makes_a_good_video.md`), not a previously validated measure of "good video."
 - `rerank_coherence.py`'s own tagging (used inside its prompt) is separate, freshly-computed per run — not the same tags this metric uses (raw CLIP embeddings) — so the LLM and this evaluation aren't strictly looking at "the same information" either.

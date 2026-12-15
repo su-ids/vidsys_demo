@@ -1,10 +1,12 @@
-# Running the Editing UI
+# Developer guide
 
-A quick-start guide for running the DaVinci Resolve-style editing UI (media bin /
-sequence timeline / viewer) end to end — what to install, what the dataset is,
-and how to bring both servers up. For a plain-language overview of what the
-project does, see `PROJECT_OVERVIEW.md`. For the file-by-file pipeline
-reference, see `docs/pipeline_reference.md`.
+Run VidSys from the terminal: what to install, what the dataset is, how to
+build or download the search index, and how to start the backend and editor
+dev servers. Not a developer? The double-click setup in [`SETUP.md`](../SETUP.md)
+does all of this for you.
+
+For how the system works, see [`HOW_IT_WORKS.md`](HOW_IT_WORKS.md); for what
+each file does, see [`CODE_REFERENCE.md`](CODE_REFERENCE.md).
 
 ## 1. Prerequisites
 
@@ -41,8 +43,7 @@ git — they're large, regenerable, and excluded by `.gitignore` (`data/`,
 `output/`). You have two options:
 
 - **Build the index yourself** from a fresh VSPD download (one-time, see step
-  4 below — the full-library embedding step takes a while on CPU, see the
-  timing note in `docs/pipeline_reference.md`'s "One-time indexing" section).
+  4 below; the full-library embedding step takes several hours on CPU).
 - **Download the pre-built index (recommended)**: already-built
   `embeddings/` and `index/` folders are shared as one zip (76 MB), so you
   don't need to re-embed ~20,000 shots from scratch:
@@ -111,8 +112,11 @@ python3 src/tag_shots_clip.py pexels
 python3 src/build_index.py pexels
 ```
 
-See `docs/pipeline_reference.md`'s "One-time indexing" section for why `build_index.py` runs
-twice per corpus, and `docs/indexing_smoketest_findings.md` for why this
+`build_index.py` runs twice per corpus on purpose: once to build the base
+FAISS/DuckDB index after embedding, and again after tagging to load the
+`shot_objects`/`shot_attributes` tables (it's safe to re-run). The full VSPD
+embedding step takes several hours on CPU. If the Pexels index or tags don't
+exist, retrieval simply skips that corpus. See `docs/notes/indexing_smoketest_findings.md` for why this
 particular embedding method (CLIP + 3-frame pooling) was chosen.
 
 ## 5. Running the UI
@@ -172,15 +176,11 @@ For people on the same Wi-Fi only, you can skip the tunnel: run
 
 ## 6. Using the UI
 
-1. Type a narrative (or click a suggested example, if
-   `data/example_narratives.json` exists) and click **Generate**.
-2. **Bin** (left panel) shows each beat's candidate clips — click one to
-   preview it in the **Viewer** (center), click **Use** (or drag it) to
-   assign it to that beat.
-3. **Sequence** (bottom panel) is the timeline — drag blocks to reorder,
-   right-click a block for preview / swap / reset-to-auto / remove.
-4. Click **Render** to (re)build `output/final_video.mp4`, then download it
-   or watch it in the Viewer.
+See [`USING_THE_EDITOR.md`](USING_THE_EDITOR.md) for every panel and button,
+or the [screenshot tutorial](../how_to_run/tutorial_screenshots/README.md).
+
+To run the pipeline without the UI, one script at a time, see
+[`PIPELINE_WALKTHROUGH.md`](PIPELINE_WALKTHROUGH.md).
 
 ## Troubleshooting
 
@@ -197,9 +197,7 @@ For people on the same Wi-Fi only, you can skip the tunnel: run
 
 ## Further reading
 
-- `docs/pipeline_reference.md` — full file-by-file pipeline reference.
-- `docs/pipeline_walkthrough.md` — step-by-step run-through with real output.
-- `docs/how_it_works.md` / `PROJECT_OVERVIEW.md` — plain-language explanation
-  of the whole system.
-- `docs/indexing_smoketest_findings.md` — why CLIP + 3-frame pooling was
-  chosen for retrieval.
+- [`HOW_IT_WORKS.md`](HOW_IT_WORKS.md): how the pipeline works and why it was built this way
+- [`CODE_REFERENCE.md`](CODE_REFERENCE.md): what every source file does, and the `data/` layout
+- [`PIPELINE_WALKTHROUGH.md`](PIPELINE_WALKTHROUGH.md): run each stage by hand with real output
+- [`notes/indexing_smoketest_findings.md`](notes/indexing_smoketest_findings.md): why CLIP + 3-frame pooling was chosen

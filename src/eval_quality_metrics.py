@@ -1,5 +1,5 @@
 """Personal exploration of local (per-beat) and global (whole-video) quality
-metrics, extending rubric items 1-5 from docs/what_makes_a_good_video.md
+metrics, extending rubric items 1-5 from docs/notes/what_makes_a_good_video.md
 with one new local metric (subject verification via OWLv2) that came out of
 investigating a real mismatch: a beat asking for "a lioness chasing an
 antelope" retrieved a cheetah instead, because with_object('animal') can't
@@ -13,7 +13,7 @@ catches the kind of mismatch that a broad-category with_object() filter
 structurally cannot.
 
 Deliberately prints a per-dimension breakdown, not one composite score --
-docs/what_makes_a_good_video.md leaves weighting as an open question, and
+docs/notes/what_makes_a_good_video.md leaves weighting as an open question, and
 picking weights myself would just be a guess dressed up as a number.
 
 Usage:
@@ -278,7 +278,7 @@ def main():
         print("  no beats had extractable subject words")
 
     print("\nNo single composite score -- weighting across dimensions is an")
-    print("open question (see docs/what_makes_a_good_video.md), not something")
+    print("open question (see docs/notes/what_makes_a_good_video.md), not something")
     print("to guess at here.")
 
 

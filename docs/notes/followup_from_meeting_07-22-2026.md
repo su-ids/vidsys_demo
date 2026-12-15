@@ -58,7 +58,7 @@ worth clarifying rather than assuming.)
 ### Does LLM coherence reranking actually help? 
 Tested properly: same retrieval held fixed, only toggled whether
 `rerank_coherence.py` ran, across 4 different narratives, measured with the
-embedding-distance metric. Full writeup: `docs/coherence_rerank_ab_test.md`.
+embedding-distance metric. Full writeup: `docs/notes/coherence_rerank_ab_test.md`.
 
 **Result: no clear benefit.** 3 of 4 narratives were unchanged or measurably
 worse by this metric; only 1 of 4 improved, and that improvement came from a
@@ -85,7 +85,7 @@ found and measured directly, not assumed:
   detectable nouns at all. This caps *any* word-matching method on this
   dataset, independent of vocabulary or model choice.
 
-Fully corrected in `docs/indexing_smoketest_findings.md` (executive summary,
+Fully corrected in `docs/notes/indexing_smoketest_findings.md` (executive summary,
 recommendation, and a new "Follow-up" section) — the old conclusion is
 marked superseded, not deleted, so the reasoning trail stays visible.
 

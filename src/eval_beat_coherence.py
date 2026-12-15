@@ -1,5 +1,5 @@
 """Measures how visually smooth a rendered timeline's shot sequence is --
-the metric used in docs/coherence_rerank_ab_test.md to check whether
+the metric used in docs/notes/coherence_rerank_ab_test.md to check whether
 rerank_coherence.py's reordering actually helps.
 
 Not a validated "good video" metric on its own -- see that doc's caveats
