@@ -56,6 +56,9 @@ searches both and keeps whichever clips score best.
 
 ## The editor
 
+**New to the editor?** The step-by-step guide [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md)
+covers writing or picking a story, previewing and swapping clips, playback controls, and rendering.
+
 | Panel | What it does |
 |---|---|
 | **Bin** | Every beat's candidate clips with similarity scores. Click to preview, **Use** to swap into the sequence. |
@@ -159,6 +162,7 @@ vidsys_demo/
 │   ├── PROJECT_OVERVIEW.md   Plain-language explanation
 │   ├── how_it_works.md       Detailed design walkthrough
 │   ├── pipeline_reference.md File-by-file pipeline reference
+│   ├── USING_THE_EDITOR.md   How to use the editor (start here)
 │   ├── RUNNING_THE_UI.md     Full setup guide
 │   ├── TECHNICAL_REPORT.md   Editor work and bugs fixed
 │   ├── WHATS_NEW.md          Multi-track timeline, live preview, etc.

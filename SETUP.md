@@ -113,12 +113,21 @@ seconds.
 
 ## Using VidSys
 
-1. Type a short story, or click one of the example stories, and click
-   **Generate**. It takes a minute or two.
-2. The **Bin** on the left shows clip choices for each part of the story.
-   Click one to preview it, and click **Use** to put it in your video.
-3. The **Sequence** at the bottom is your timeline. Drag clips to reorder them.
-4. Click **Render** to make the final video, then download it.
+1. Type a short story in the box at the top, **or** click one of the
+   **Try one of these** examples, then click **Generate**. It takes a minute
+   or two.
+2. The **Bin** on the left shows clip choices for each part (beat) of your
+   story. Click a clip to watch it in the **Source Monitor**. Click **Use** to
+   put it in your video in place of the current clip.
+3. The **Program Monitor** on the right plays your whole video. Use **▶ / ⏸**
+   to play or pause, and **⏮ / ⏭** to jump between shots. Drag along the
+   Timeline ruler to scrub.
+4. The **Timeline** at the bottom is your video in order. Drag beats to
+   reorder them, or right-click a beat for more options.
+5. Click **Render** to make the final video, then click **Download**.
+
+The full guide with every button explained is
+[`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md).
 
 ---
 

@@ -67,6 +67,9 @@ open while you use it; close it to stop.
 
 Full details, download links and troubleshooting: [`../SETUP.md`](../SETUP.md).
 
+**Once it's open:** see [`../docs/USING_THE_EDITOR.md`](../docs/USING_THE_EDITOR.md) for how to
+use the editor (stories, Bin, Source and Program Monitors, swapping clips, rendering).
+
 ## Option B: From the terminal (developers)
 
 ```bash
@@ -79,7 +82,7 @@ pip install -r requirements.txt
 cp .env.example .env                # fill in OPENROUTER_API_KEY and VSPD_SHOTS_DIR
 
 # 3. Search index: download the pre-built index into data/
-#    (link in docs/RUNNING_THE_UI.md)
+#    (scripts/data_sources.json has the link; the launcher does this for you)
 
 # 4. Run (two terminals)
 uvicorn src.server:app --reload --port 8000
