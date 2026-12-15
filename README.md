@@ -14,7 +14,7 @@ match for each beat, arranges them on a timeline, adds a voiceover reading the s
 the final video with `ffmpeg`. You can then swap clips, reorder shots, add music and overlays, and
 re-render, all from the browser.
 
-![Editor overview](docs/screenshots/02_editor_overview.png)
+![The VidSys editor with a generated sequence](how_to_run/tutorial_screenshots/06_editor_populated.jpg)
 
 ---
 
@@ -73,8 +73,9 @@ There's also a [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) 
 |---|---|
 | ![Start screen](docs/screenshots/01_start_screen.png) | ![Narrative and coherence panels](docs/screenshots/03_narrative_and_coherence_panels.png) |
 
-> The screenshots show a sample six-beat run (`examples/sample_run/`) with no video files on disk,
-> so the clip thumbnails appear black.
+> These two screenshots show a sample six-beat run (`examples/sample_run/`) with no video files on disk,
+> so the clip thumbnails appear black. The [screenshot tutorial](how_to_run/tutorial_screenshots/README.md)
+> shows the editor with real footage.
 
 ---
 
@@ -105,8 +106,9 @@ pip install -r requirements.txt
 # 2. Secrets
 cp .env.example .env        # fill in OPENROUTER_API_KEY, VSPD_SHOTS_DIR (and PEXELS_API_KEY if used)
 
-# 3. Index: download the pre-built embeddings/ and index/ folders into data/
-#    (link in docs/RUNNING_THE_UI.md), or build it yourself:
+# 3. Index: download and unzip the pre-built index into the repo root (it contains data/):
+#    https://github.com/su-ids/vidsys_demo/releases/download/data-v1/vidsys-index.zip
+#    or build it yourself:
 python3 src/build_full_vspd_index.py
 python3 src/build_index.py
 python3 src/tag_shots_clip.py
@@ -158,7 +160,7 @@ vidsys_demo/
 ├── Start VidSys.command/.bat Double-click launchers
 ├── scripts/launcher.py       Setup + start logic used by the launchers
 ├── frontend/                 React + TypeScript + Vite editor
-├── docs/
+├── docs/                     Start at docs/README.md for an index of every document
 │   ├── screenshots/
 │   ├── PROJECT_OVERVIEW.md   Plain-language explanation
 │   ├── how_it_works.md       Detailed design walkthrough
