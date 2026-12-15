@@ -68,7 +68,8 @@ open while you use it; close it to stop.
 Full details, download links and troubleshooting: [`../SETUP.md`](../SETUP.md).
 
 **Once it's open:** see [`../docs/USING_THE_EDITOR.md`](../docs/USING_THE_EDITOR.md) for how to
-use the editor (stories, Bin, Source and Program Monitors, swapping clips, rendering).
+use the editor (stories, Bin, Source and Program Monitors, swapping clips, rendering), or follow the
+[screenshot tutorial](tutorial_screenshots/README.md).
 
 ## Option B: From the terminal (developers)
 

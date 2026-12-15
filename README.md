@@ -58,6 +58,7 @@ searches both and keeps whichever clips score best.
 
 **New to the editor?** The step-by-step guide [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md)
 covers writing or picking a story, previewing and swapping clips, playback controls, and rendering.
+There's also a [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) of a real session.
 
 | Panel | What it does |
 |---|---|
@@ -152,7 +153,7 @@ vidsys_demo/
 │   └── eval_*.py  compare_methods_examples.py  detect_objects.py  verify_objects_owlv2.py
 │                             Retrieval-method comparisons and quality metrics
 ├── how_to_run/               How to run VidSys: platforms, requirements, setup
-│   └── tutorial_screenshots/ Step-by-step Dubble screenshots
+│   └── tutorial_screenshots/ Screenshot tutorial (recorded with Dubble)
 ├── SETUP.md                  No-terminal setup guide (Mac / Windows)
 ├── Start VidSys.command/.bat Double-click launchers
 ├── scripts/launcher.py       Setup + start logic used by the launchers

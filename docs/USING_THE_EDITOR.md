@@ -6,6 +6,9 @@ sequence, and rendering the final video.
 
 If VidSys isn't running yet, follow [`SETUP.md`](../SETUP.md) first.
 
+Prefer pictures? The [screenshot tutorial](../how_to_run/tutorial_screenshots/README.md)
+walks through a real session step by step.
+
 ---
 
 ## The screen at a glance
