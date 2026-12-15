@@ -152,7 +152,7 @@ vidsys_demo/
 │   └── eval_*.py  compare_methods_examples.py  detect_objects.py  verify_objects_owlv2.py
 │                             Retrieval-method comparisons and quality metrics
 ├── how_to_run/               How to run VidSys: platforms, requirements, setup
-│   └── tutorial_screenshots/ Step-by-step Scribe screenshots
+│   └── tutorial_screenshots/ Step-by-step Dubble screenshots
 ├── SETUP.md                  No-terminal setup guide (Mac / Windows)
 ├── Start VidSys.command/.bat Double-click launchers
 ├── scripts/launcher.py       Setup + start logic used by the launchers

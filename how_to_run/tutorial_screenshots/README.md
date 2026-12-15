@@ -1,13 +1,17 @@
 # Tutorial screenshots
 
 Step-by-step screenshots of using VidSys, captured with
-[Scribe](https://scribehow.com).
+[Dubble](https://dubble.so).
 
 ## Adding screenshots
 
-1. Record the walkthrough in Scribe.
-2. Export or download the step images and put them in this folder.
-3. Name them in step order so they sort correctly:
+1. Record the walkthrough in Dubble.
+2. Export it with **Experimental: Download HTML and all files**. This gives
+   you the step images as real files. (**Copy Markdown** and **Magic Copy**
+   only link to images hosted by Dubble, which would break if the guide were
+   ever deleted. **Export to PDF** doesn't give you separate images.)
+3. Unzip the download and copy the step images into this folder. Rename them
+   in step order so they sort correctly:
 
    ```
    01_start_vidsys.png
@@ -22,9 +26,9 @@ Step-by-step screenshots of using VidSys, captured with
    underscores. No spaces.
 4. Add each one to the walkthrough below with a one-line caption.
 
-If Scribe gives you a shareable link to the full guide, paste it here as well:
+If Dubble gives you a shareable link to the full guide, paste it here as well:
 
-**Scribe guide:** _(add link)_
+**Dubble guide:** _(add link)_
 
 ## Walkthrough
 
