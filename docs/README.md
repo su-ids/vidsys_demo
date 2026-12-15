@@ -7,6 +7,7 @@
 | [`../SETUP.md`](../SETUP.md) | Install and start VidSys on Mac or Windows, no terminal needed |
 | [`USING_THE_EDITOR.md`](USING_THE_EDITOR.md) | Every part of the editor explained: Bin, monitors, Timeline, rendering |
 | [`../how_to_run/tutorial_screenshots/`](../how_to_run/tutorial_screenshots/README.md) | Step-by-step screenshot tutorial of a real session |
+| [`VidSys_User_Guide.pdf`](VidSys_User_Guide.pdf) | Complete illustrated guide (33 pages): install, editor tour, 29 screenshot steps, troubleshooting. Printable. |
 | [`RUNNING_THE_UI.md`](RUNNING_THE_UI.md) | Developer setup from the terminal, building the index yourself |
 
 ## How it works

@@ -58,7 +58,8 @@ searches both and keeps whichever clips score best.
 
 **New to the editor?** The step-by-step guide [`docs/USING_THE_EDITOR.md`](docs/USING_THE_EDITOR.md)
 covers writing or picking a story, previewing and swapping clips, playback controls, and rendering.
-There's also a [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) of a real session.
+There's also a [screenshot tutorial](how_to_run/tutorial_screenshots/README.md) of a real session, and a
+printable [illustrated user guide (PDF)](docs/VidSys_User_Guide.pdf) that covers install through download.
 
 | Panel | What it does |
 |---|---|
@@ -166,6 +167,7 @@ vidsys_demo/
 │   ├── how_it_works.md       Detailed design walkthrough
 │   ├── pipeline_reference.md File-by-file pipeline reference
 │   ├── USING_THE_EDITOR.md   How to use the editor (start here)
+│   ├── VidSys_User_Guide.pdf Illustrated user guide, install to download (printable)
 │   ├── RUNNING_THE_UI.md     Full setup guide
 │   ├── TECHNICAL_REPORT.md   Editor work and bugs fixed
 │   ├── WHATS_NEW.md          Multi-track timeline, live preview, etc.
